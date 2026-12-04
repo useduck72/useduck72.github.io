@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千盛影院 | 城市观影新地标_巨幕影厅与舒适观影体验</title>
+<meta name="description" content="千盛影院以巨幕影厅、沉浸式音效与舒适座椅打造城市观影新体验，提供在线选座、会员权益、影讯速递与包场服务，欢迎走进千盛影院感受光影之美。">
+<meta name="keywords" content="千盛影院,巨幕影厅,在线选座,电影排片,包场观影,会员权益">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="canonical" href="https://www.qiansheng-cinema.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovieTheater",
+  "name": "千盛影院",
+  "description": "千盛影院以巨幕影厅、沉浸式音效与舒适座椅打造城市观影新体验。",
+  "url": "https://www.qiansheng-cinema.example/",
+  "telephone": "+86-000-0000-0000",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressLocality": "城市中心",
+    "streetAddress": "千盛广场五层"
+  },
+  "openingHours": "Mo-Su 09:00-24:00",
+  "sameAs": ["https://www.qiansheng-cinema.example/about"]
+}
+</script>
+<style>
+  :root{
+    --brand:#1b2a4a;
+    --brand-2:#2f4a8a;
+    --accent:#e0a83c;
+    --accent-soft:#f6e3b8;
+    --ink:#1c2230;
+    --muted:#5b6474;
+    --line:#dfe3ec;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(27,42,74,.10);
+    --shadow-hover:0 16px 40px rgba(27,42,74,.18);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,1.02vw,17px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover,a:focus{color:var(--accent);text-decoration:underline}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(92%,var(--maxw));margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1.1rem;z-index:100;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+  section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.01em}
+  h1{font-size:clamp(1.7rem,4vw,2.9rem);color:var(--brand)}
+  h2{font-size:clamp(1.35rem,2.6vw,2rem);color:var(--brand)}
+  h3{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--brand-2)}
+  p{margin:0 0 1em}
+  .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.22em;color:var(--brand-2);text-transform:uppercase;font-weight:700;margin-bottom:.7rem}
+  .lead{color:var(--muted);font-size:1.05em}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;cursor:pointer;border:0;
+    background:var(--accent);color:#241a04;font-weight:700;font-size:.98rem;
+    padding:.8em 1.5em;border-radius:999px;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    font-family:inherit;text-decoration:none;
+  }
+  .btn:hover,.btn:focus{background:#eab952;text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 22px rgba(224,168,60,.4);color:#241a04}
+  .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+  .btn.ghost:hover{background:var(--brand);color:#fff}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(244,246,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand);font-size:1.15rem;letter-spacing:.02em}
+  .logo:hover{text-decoration:none;color:var(--brand)}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));display:grid;place-items:center;color:#fff;font-size:.95rem;flex:0 0 auto}
+  .nav-toggle{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;font-size:1.25rem;line-height:1;color:var(--brand);cursor:pointer}
+  .site-nav ul{list-style:none;display:flex;gap:.25rem;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+  .site-nav a{display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink);font-weight:600;font-size:.95rem;transition:background .2s,color .2s}
+  .site-nav a:hover,.site-nav a:focus{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+  .site-nav a.active{background:var(--brand);color:#fff}
+  .nav-cta{display:none}
+
+  /* Hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(1100px 500px at 80% -10%, rgba(224,168,60,.30), transparent 60%),
+      linear-gradient(140deg,#16223d 0%, #1b2a4a 45%, #2f4a8a 100%);
+  }
+  .hero::after{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;opacity:.22;mix-blend-mode:luminosity;pointer-events:none}
+  .hero .wrap{position:relative;z-index:2;padding:clamp(3rem,8vw,6rem) 0 clamp(2.6rem,6vw,5rem)}
+  .hero h1{color:#fff;max-width:20ch}
+  .hero p{color:#e6ebf7;max-width:56ch;font-size:1.06em}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;margin-bottom:1.1rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem}
+  .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:2.6rem;max-width:720px}
+  .hero-stats div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.9rem 1.1rem}
+  .hero-stats strong{display:block;font-size:1.5rem;color:var(--accent-soft)}
+  .hero-stats span{font-size:.86rem;color:#cfd8ee}
+
+  /* Grid helpers */
+  .grid{display:grid;gap:1.4rem}
+  .g-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .g-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+  .g-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c6d0e6}
+  .card h3{margin-bottom:.4em}
+  .card p{color:var(--muted);margin-bottom:.7em}
+  .card p:last-child{margin-bottom:0}
+  .card .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-2);background:#eef2fb;border:1px solid #dde4f4;border-radius:999px;padding:.15rem .65rem;margin-bottom:.8rem}
+  .num{font-family:inherit;font-weight:800;font-size:1.6rem;color:var(--accent);line-height:1}
+
+  .section-head{max-width:720px;margin-bottom:2rem}
+  .section-head p{color:var(--muted)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+  .about-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .about-figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .feature-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.85rem}
+  .feature-list li{display:flex;gap:.7rem;align-items:flex-start;color:var(--muted)}
+  .feature-list b{color:var(--ink)}
+  .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:#7a5209;display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:.15rem}
+
+  /* Halls / cards with images */
+  .hall-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .hall-card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .4s ease}
+  .hall-card:hover img{transform:scale(1.04)}
+  .hall-card .body{padding:1.3rem 1.4rem 1.5rem}
+  .hall-meta{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+  .chip{font-size:.76rem;background:#eef2fb;border:1px solid #dde4f4;color:var(--brand-2);border-radius:999px;padding:.18rem .7rem;font-weight:600}
+
+  /* Filter / schedule */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+  .filter-btn{
+    cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:600;color:var(--muted);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45rem 1.05rem;
+    transition:all .2s ease;
+  }
+  .filter-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+  .filter-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search-box{margin-left:auto;display:flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem 1rem}
+  .search-box input{border:0;background:transparent;font-family:inherit;font-size:.95rem;color:var(--ink);width:min(42vw,190px);padding:.25rem 0}
+  .search-box input:focus{outline:none}
+  .search-box:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,74,138,.14)}
+  .search-box button{cursor:pointer;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .8rem;font-family:inherit;font-size:.85rem;font-weight:600}
+  .empty-note{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+  .film-card{display:flex;flex-direction:column;position:relative}
+  .film-card .rate{position:absolute;top:.9rem;right:.9rem;background:var(--brand);color:#fff;font-weight:800;font-size:.85rem;border-radius:8px;padding:.2rem .55rem}
+  .film-card h3{padding-right:3.4rem}
+  .film-card .desc{font-size:.94rem;color:var(--muted)}
+  .film-actions{display:flex;gap:.6rem;margin-top:auto;padding-top:1rem;flex-wrap:wrap}
+  .icon-btn{
+    cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.35rem;
+    background:#f1f4fb;border:1px solid var(--line);color:var(--brand-2);border-radius:999px;padding:.38rem .85rem;
+    transition:all .2s ease;
+  }
+  .icon-btn:hover{background:#e4eaf8;border-color:#c6d0e6}
+  .icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#7a5209}
+  .icon-btn.saved{background:#e6f0ff;border-color:#9dbdf0;color:#20457f}
+
+  /* Members / promo */
+  .promo-band{background:linear-gradient(135deg,#1b2a4a,#2f4a8a);color:#eaf0ff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);box-shadow:var(--shadow)}
+  .promo-band h2{color:#fff}
+  .promo-band p{color:#cfd8ee}
+  .promo-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem;margin-top:1.6rem}
+  .tier{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:1.2rem}
+  .tier h3{color:var(--accent-soft);font-size:1.05rem}
+  .tier p{font-size:.9rem;margin-bottom:0}
+
+  /* FAQ */
+  .faq{display:grid;gap:.8rem}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;transition:border-color .2s}
+  .faq details[open]{border-color:#bccbe8}
+  .faq summary{cursor:pointer;padding:1.05rem 1.3rem;font-weight:700;color:var(--brand);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.3rem;color:var(--accent);transition:transform .2s;flex:0 0 auto}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .answer{padding:0 1.3rem 1.2rem;color:var(--muted);font-size:.96rem}
+
+  /* CTA + form */
+  .cta-panel{display:grid;grid-template-columns:1fr .9fr;gap:clamp(1.6rem,4vw,3rem);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(1.6rem,4vw,2.8rem);box-shadow:var(--shadow)}
+  .field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+  .field label{font-weight:600;font-size:.9rem;color:var(--brand)}
+  .field input,.field select{font-family:inherit;font-size:.95rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;color:var(--ink)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,74,138,.14)}
+  .form-msg{font-size:.9rem;color:#1d6b3f;min-height:1.4em;margin-top:.4rem}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,22px);
+    background:var(--brand);color:#fff;padding:.8rem 1.3rem;border-radius:999px;font-size:.9rem;font-weight:600;
+    box-shadow:0 12px 30px rgba(27,42,74,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Back to top */
+  .to-top{
+    position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;
+    background:var(--brand);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+  }
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+  /* Footer */
+  .site-footer{background:#16223d;color:#b9c5de;padding:clamp(2.4rem,5vw,3.6rem) 0 1.4rem;margin-top:1rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+  .site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+  .site-footer p{font-size:.92rem;color:#9fb0d2}
+  .site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+  .site-footer a{color:#c9d4ec;font-size:.93rem}
+  .site-footer a:hover,.site-footer a:focus{color:var(--accent-soft)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.85rem;color:#8fa2c6}
+
+  @media (max-width:1024px){
+    .about-grid{grid-template-columns:1fr}
+    .cta-panel{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block}
+    .site-nav{position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;padding:.6rem 0}
+    .site-nav.open{display:block}
+    .site-nav ul{flex-direction:column;gap:0;align-items:stretch}
+    .site-nav a{border-radius:0;padding:.85rem 1.4rem}
+    .site-nav a.active{background:#eef2fb;color:var(--brand)}
+    .header-inner{position:relative}
+    .search-box{margin-left:0;width:100%}
+    .search-box input{width:100%}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="千盛影院首页">
+      <span class="logo-mark" aria-hidden="true">千</span>
+      千盛影院
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="nav-link">关于影院</a></li>
+        <li><a href="#halls" class="nav-link">影厅矩阵</a></li>
+        <li><a href="#films" class="nav-link">正在热映</a></li>
+        <li><a href="#members" class="nav-link">会员权益</a></li>
+        <li><a href="#faq" class="nav-link">常见问题</a></li>
+        <li><a href="#visit" class="nav-link">到店指南</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <span class="hero-badge">城市光影会客厅 · 每日 09:00 至 24:00</span>
+      <h1 id="heroTitle">千盛影院</h1>
+      <p>千盛影院以巨幕影厅、沉浸式音效与人体工学座椅，把每一次观影都做成值得回味的仪式。无论你是与朋友结伴、陪家人周末放松，还是独自看一场午夜场，千盛影院都准备好一束刚刚好的光。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#films">查看正在热映</a>
+        <a class="btn ghost" href="#members" style="color:#fff;border-color:rgba(255,255,255,.7)">了解会员权益</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>9</strong><span>个主题影厅</span></div>
+        <div><strong>528</strong><span>张舒适座椅</span></div>
+        <div><strong>4K</strong><span>激光放映系统</span></div>
+        <div><strong>7.1</strong><span>声道环绕音效</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow">About Qiansheng Cinema</span>
+          <h2 id="aboutTitle">把一座城市的夜晚，交给一束好光</h2>
+          <p class="lead">千盛影院选址于千盛广场五层，自开业以来坚持以放映品质为第一优先。我们相信，影院不只是看片子的地方，更是城市生活里少有的、可以让时间慢下来的公共空间。</p>
+          <p>从观众检票入场到散场离席，千盛影院把动线设计得尽量轻薄：自助取票、智能存包、无柱式厅体、可调节扶手座椅，让观影这件事不被打断。放映端采用 4K 激光光源与高增益金属幕，画面在暗部与高光之间保留更多层次，配合 7.1 声道环绕系统，声音的方位感与包裹感都更接近创作者想表达的样子。</p>
+          <ul class="feature-list">
+            <li><span class="dot" aria-hidden="true">1</span><div><b>画面优先</b>：激光光源配高增益幕布，长期使用仍保持亮度与色彩稳定，夜场画面不发灰。</div></li>
+            <li><span class="dot" aria-hidden="true">2</span><div><b>声场均衡</b>：厅内完成声学调校，前后排响度差异更小，对话与配乐层次清晰。</div></li>
+            <li><span class="dot" aria-hidden="true">3</span><div><b>坐感舒适</b>：座椅间距加宽，扶手可抬，长时间观影腰背压力更小。</div></li>
+            <li><span class="dot" aria-hidden="true">4</span><div><b>服务克制</b>：开场前五分钟提醒，散场字幕放完再亮灯，尊重每一部作品。</div></li>
+          </ul>
+        </div>
+        <figure class="about-figure" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=70" alt="千盛影院影厅内的红色座椅与银幕，观众席整齐排列" loading="lazy" width="900" height="675">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALLS -->
+  <section id="halls" aria-labelledby="hallsTitle" style="background:#edf1f9">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Screening Halls</span>
+        <h2 id="hallsTitle">千盛影院的九种厅型，各有各的理由</h2>
+        <p>同一条走廊里，九种不同的观影选择。看大片选巨幕厅，看文艺片选精品厅，带孩子选亲子厅——千盛影院希望每个人都能找到适合自己的那个座位。</p>
+      </div>
+      <div class="grid g-3">
+        <article class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=640&q=70" alt="千盛影院巨幕厅的银幕与观众席，画面明亮开阔" loading="lazy" width="640" height="400">
+          <div class="body">
+            <h3>千盛巨幕厅</h3>
+            <p>超大银幕与激光放映的组合，是大片首刷的稳妥选择。画面边缘畸变小，坐在中后排也能看清细节。</p>
+            <div class="hall-meta"><span class="chip">高增益金属幕</span><span class="chip">128 座</span><span class="chip">激光 4K</span></div>
+          </div>
+        </article>
+        <article class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=640&q=70" alt="千盛影院精品厅的影厅内景，灯光柔和，座椅舒适" loading="lazy" width="640" height="400">
+          <div class="body">
+            <h3>千盛精品厅</h3>
+            <p>座位数适中，适合文艺片、纪录片与小型点映。厅内光线收得更干净，长镜头与暗部细节更有味道。</p>
+            <div class="hall-meta"><span class="chip">64 座</span><span class="chip">点映友好</span><span class="chip">低反射银幕</span></div>
+          </div>
+        </article>
+        <article class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=640&q=70" alt="千盛影院亲子厅的座椅与卡通主题装饰墙" loading="lazy" width="640" height="400">
+          <div class="body">
+            <h3>千盛亲子厅</h3>
+            <p>厅内灯光更柔和，音量经过特别调整，座椅间距留出推车与儿童活动的余地，家长可以更安心。</p>
+            <div class="hall-meta"><span class="chip">加宽过道</span><span class="chip">音量友好</span><span class="chip">72 座</span></div>
+          </div>
+        </article>
+        <article class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=640&q=70" alt="千盛影院杜比全景声厅的音响与座椅布局" loading="lazy" width="640" height="400">
+          <div class="body">
+            <h3>千盛全景声厅</h3>
+            <p>顶置声道与环绕声道配合，雨声、脚步、风声都能找到方位。适合动作片、科幻片与音乐类影片。</p>
+            <div class="hall-meta"><span class="chip">全景声</span><span class="chip">96 座</span><span class="chip">声学调校</span></div>
+          </div>
+        </article>
+        <article class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1543536448-d209d2d13a1c?auto=format&fit=crop&w=640&q=70" alt="千盛影院情侣厅的双人座椅与柔和氛围灯" loading="lazy" width="640" height="400">
+          <div class="body">
+            <h3>千盛双人厅</h3>
+            <p>双人座椅配独立小桌板，适合约会与纪念日。厅内曲目单可以提前选，给一场电影加上一点仪式感。</p>
+            <div class="hall-meta"><span class="chip">双人座</span><span class="chip">氛围灯</span><span class="chip">48 座</span></div>
+          </div>
+        </article>
+        <article class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?auto=format&fit=crop&w=640&q=70" alt="千盛影院艺术影厅的银幕与散场通道" loading="lazy" width="640" height="400">
+          <div class="body">
+            <h3>千盛艺术影厅</h3>
+            <p>为经典重映、影展单元与导演回顾展准备。千盛影院会在这里安排映后交流与专题讲座。</p>
+            <div class="hall-meta"><span class="chip">重映专场</span><span class="chip">映后交流</span><span class="chip">120 座</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILMS + INTERACTION -->
+  <section id="films" aria-labelledby="filmsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Now Showing</span>
+        <h2 id="filmsTitle">正在热映：千盛影院本周排片精选</h2>
+        <p>点击标签筛选类型，或在右侧搜索片名，实时查看千盛影院当前可选的影片。你喜欢的那一场，也许就在今晚。</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="影片筛选与搜索">
+        <button class="filter-btn" data-cat="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" data-cat="科幻" aria-pressed="false">科幻</button>
+        <button class="filter-btn" data-cat="剧情" aria-pressed="false">剧情</button>
+        <button class="filter-btn" data-cat="动画" aria-pressed="false">动画</button>
+        <button class="filter-btn" data-cat="动作" aria-pressed="false">动作</button>
+        <div class="search-box">
+          <label class="sr-only" for="filmSearch">搜索影片</label>
+          <input id="filmSearch" type="search" placeholder="搜索片名或类型" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid g-3" id="filmGrid">
+        <article class="card film-card" data-cat="科幻" data-title="星海回声">
+          <span class="rate">9.1</span>
+          <span class="tag">科幻 · 巨幕推荐</span>
+          <h3>星海回声</h3>
+          <p class="desc">一支深空勘测队在回声带失去联系，留在轨道上的同伴只能用一段延迟十七分钟的信号判断他们的去留。影片在冷静的镜头语言里讨论信任与孤独。</p>
+          <div class="film-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 想看 <span class="like-count">326</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-title="星海回声">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card film-card" data-cat="剧情" data-title="长街晚风">
+          <span class="rate">8.7</span>
+          <span class="tag">剧情 · 精品厅</span>
+          <h3>长街晚风</h3>
+          <p class="desc">老城改造前的最后一个夏天，一间修表铺、一位即将退休的老师傅和三个常来串门的年轻人，把日子过成了一部慢电影。千盛影院推荐给喜欢生活流叙事的观众。</p>
+          <div class="film-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 想看 <span class="like-count">214</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-title="长街晚风">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card film-card" data-cat="动画" data-title="云上的邮差">
+          <span class="rate">9.3</span>
+          <span class="tag">动画 · 亲子首选</span>
+          <h3>云上的邮差</h3>
+          <p class="desc">一只害怕高处的信鸽接下了飞越云层的任务，沿途认识了许多把心愿写在信里的小动物。画面温暖，配乐轻盈，适合全家一起看。</p>
+          <div class="film-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 想看 <span class="like-count">589</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-title="云上的邮差">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card film-card" data-cat="动作" data-title="零点封锁">
+          <span class="rate">8.4</span>
+          <span class="tag">动作 · 全景声厅</span>
+          <h3>零点封锁</h3>
+          <p class="desc">跨年夜的城市封锁演练意外失控，两组人马在四十分钟里争夺同一份名单。追车与近身戏份密度高，建议选择千盛影院全景声厅感受方位感。</p>
+          <div class="film-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 想看 <span class="like-count">403</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-title="零点封锁">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card film-card" data-cat="科幻" data-title="潮汐纪元">
+          <span class="rate">8.9</span>
+          <span class="tag">科幻 · 艺术影厅</span>
+          <h3>潮汐纪元</h3>
+          <p class="desc">海平面上涨后的第七年，一座漂浮学校在潮汐之间寻找稳定坐标。影片以大量静默镜头记录少年们的日常，是一封写给未来的长信。</p>
+          <div class="film-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 想看 <span class="like-count">178</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-title="潮汐纪元">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card film-card" data-cat="剧情" data-title="灯光师">
+          <span class="rate">9.0</span>
+          <span class="tag">剧情 · 精品厅</span>
+          <h3>灯光师</h3>
+          <p class="desc">一位在片场工作了三十年的灯光师，决定为自己拍一部只放映一次的短片。影片把镜头对准幕后，也把掌声留给那些不在画面里的人。</p>
+          <div class="film-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 想看 <span class="like-count">267</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-title="灯光师">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="lead" style="margin-top:1.4rem;font-size:.95rem">排片以当日千盛影院现场公告为准，节假日与首映日场次会有调整，建议提前在线选座。</p>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section id="members" aria-labelledby="membersTitle">
+    <div class="wrap">
+      <div class="promo-band">
+        <span class="eyebrow" style="color:var(--accent-soft)">Membership</span>
+        <h2 id="membersTitle">千盛影院会员：让常来看电影这件事更轻松</h2>
+        <p>会员不是一张躺在卡包里的卡片，而是每次购票时都能感觉到的便利。千盛影院的会员体系围绕选座、取票与积分三条线设计，不做复杂规则，也不设置隐藏门槛。</p>
+        <div class="promo-tiers">
+          <div class="tier">
+            <h3>光影会员</h3>
+            <p>注册即享，购票可累积积分，积分可兑换爆米花套餐与指定场次观影券。生日当月有一次双倍积分。</p>
+          </div>
+          <div class="tier">
+            <h3>常客会员</h3>
+            <p>年度观影达到一定场次自动升级，享受优先选座与专属取票通道，热门首映场可提前一天锁定座位。</p>
+          </div>
+          <div class="tier">
+            <h3>包场与团体</h3>
+            <p>企业团建、生日包场、班级观影均可预约。千盛影院提供厅型建议、茶歇与专属签到台，流程一次说清。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEHIND SCENES / NEWS -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cinema Notes</span>
+        <h2 id="newsTitle">千盛影院放映手记：那些银幕之外的细节</h2>
+        <p>放映质量不是一句口号，它藏在每天的巡检表里。这里记录千盛影院在设备维护、观影礼仪与选座建议上的一些做法，供你参考。</p>
+      </div>
+      <div class="grid g-2">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>每天开场前的三十分钟</h3>
+          <p>每个厅在首场前完成亮度抽检、音量校准与座椅巡检。放映员会试播一段包含暗部与高光的标准片段，确认画面没有偏色再开门迎客。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>选座的一点经验</h3>
+          <p>巨幕厅建议选中后排居中区域，视角更完整；全景声厅可以略偏一侧，环绕声的移动感会更明显；亲子厅优先靠过道，方便临时进出。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>关于观影礼仪</h3>
+          <p>千盛影院在每场开场前播放一段一分钟的静场提示。手机调至静音、减少屏摄、看片尾字幕时保持安静，是我们与观众之间的小小约定。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>艺术影厅的映后交流</h3>
+          <p>每月安排两次映后交流，邀请影评人、摄影指导或声音设计师与观众对谈。活动免费，凭当场票根入场，座位有限，先到先得。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle" style="background:#edf1f9">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于千盛影院的常见问题</h2>
+        <p>第一次来千盛影院？这几个问题问得最多，先把答案放在这里。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>千盛影院可以提前多久在线选座？</summary>
+          <div class="answer">常规场次开放三天内的在线选座，首映日与节假日特殊场次以页面提示为准。选座完成后请在十五分钟内完成支付，超时座位会自动释放。</div>
+        </details>
+        <details>
+          <summary>儿童观影需要单独购票吗？</summary>
+          <div class="answer">亲子厅按座位计费，儿童同样需要占座购票。部分非亲子场次不建议携带低龄儿童入场，千盛影院会在购票页面标注适合年龄，方便家长提前判断。</div>
+        </details>
+        <details>
+          <summary>影厅内可以带外食吗？</summary>
+          <div class="answer">气味较重的食品不建议带入影厅。千盛影院在前厅设有休息区，可在此用餐；影厅内提供爆米花与饮品，会员积分可兑换指定套餐。</div>
+        </details>
+        <details>
+          <summary>如何预约包场或团体观影？</summary>
+          <div class="answer">可在到店指南处填写预约信息，或直接联系影院前台。请尽量提前五个工作日沟通，方便千盛影院为你安排合适的厅型、时间与茶歇方案。</div>
+        </details>
+        <details>
+          <summary>停车和交通方便吗？</summary>
+          <div class="answer">影院位于千盛广场五层，商场地下停车场可凭当日电影票根享受减免。地铁与公交均可直达，晚间散场后商场保留一条专用通道通往主路。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT CTA -->
+  <section id="visit" aria-labelledby="visitTitle">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <span class="eyebrow">Visit Us</span>
+          <h2 id="visitTitle">来千盛影院，坐进属于你的那一束光</h2>
+          <p class="lead">留下联系方式与观影需求，千盛影院的工作人员会在一个工作日内与你联系，协助完成选座、包场或团体观影的预约。</p>
+          <p style="color:var(--muted);font-size:.95rem">营业时间：每日 09:00 – 24:00　|　地址：千盛广场五层　|　前台提供当日排片与厅型咨询。</p>
+        </div>
+        <form id="visitForm" novalidate>
+          <div class="field">
+            <label for="name">称呼</label>
+            <input id="name" name="name" type="text" placeholder="怎么称呼你" required>
+          </div>
+          <div class="field">
+            <label for="contact">联系方式</label>
+            <input id="contact" name="contact" type="text" placeholder="手机号或邮箱" required>
+          </div>
+          <div class="field">
+            <label for="need">需求类型</label>
+            <select id="need" name="need">
+              <option value="选座咨询">选座咨询</option>
+              <option value="会员办理">会员办理</option>
+              <option value="包场预约">包场预约</option>
+              <option value="团体观影">团体观影</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">提交预约</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>千盛影院</h3>
+        <p>城市里的光影会客厅。以巨幕影厅、沉浸式音效与舒适座椅，为每一次观影留出安静的九十分钟。</p>
+        <p style="margin-bottom:0">营业时间 09:00 – 24:00<br>地址：千盛广场五层</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">关于影院</a></li>
+          <li><a href="#halls">影厅矩阵</a></li>
+          <li><a href="#films">正在热映</a></li>
+          <li><a href="#members">会员权益</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#visit">包场预约</a></li>
+          <li><a href="#news">放映手记</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关注与分享</h3>
+        <ul>
+          <li><a href="#films" class="share-link">分享千盛影院</a></li>
+          <li><a href="#members" class="copy-page">复制本页链接</a></li>
+        </ul>
+        <p style="margin-top:.8rem;margin-bottom:0">千盛影院 · 让好电影被好好看见。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 千盛影院 版权所有</span>
+      <span>放映品质 · 舒适观影 · 城市光影</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.setAttribute('aria-label','展开导航菜单');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* ---------- Active nav on scroll ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---------- Film filtering & search ---------- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var filmGrid = document.getElementById('filmGrid');
+  var filmCards = Array.prototype.slice.call(filmGrid.querySelectorAll('.film-card'));
+  var searchInput = document.getElementById('filmSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var currentCat = 'all';
+
+  var emptyNote = document.createElement('p');
+  emptyNote.className = 'empty-note';
+  emptyNote.textContent = '没有找到匹配的影片，换个关键词或切换类型试试。';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    filmCards.forEach(function(card){
+      var catOK = currentCat === 'all' || card.getAttribute('data-cat') === currentCat;
+      var title = card.getAttribute('data-title').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var kwOK = !kw || title.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var show = catOK && kwOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(visible === 0){
+      if(!emptyNote.parentNode){ filmGrid.appendChild(emptyNote); }
+    } else if(emptyNote.parentNode){
+      emptyNote.parentNode.removeChild(emptyNote);
+    }
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      currentCat = btn.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    if(filmGrid.querySelectorAll('.film-card:not([style*="none"])').length === 0){
+      showToast('没有匹配的影片，试试其他关键词');
+    }
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* ---------- Like / Save / Copy ---------- */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button') : null;
+    if(!btn) return;
+
+    if(btn.classList.contains('like-btn')){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      countEl.textContent = liked ? n - 1 : n + 1;
+      btn.setAttribute('aria-pressed', liked ? 'false' : 'true');
+      btn.classList.toggle('liked', !liked);
+      showToast(liked ? '已取消想看' : '已加入想看，千盛影院见');
+    }
+
+    if(btn.classList.contains('save-btn')){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      btn.classList.toggle('saved', !saved);
+      btn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已取消收藏' : '已收藏这部影片');
+    }
+
+    if(btn.classList.contains('copy-btn')){
+      var t = btn.getAttribute('data-title') || '千盛影院';
+      var url = location.href.split('#')[0] + '#films';
+      copyText(url).then(function(){
+        showToast('《' + t + '》链接已复制');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }
+  });
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(err){ reject(err); }
+    });
+  }
+
+  /* ---------- Share & copy footer ---------- */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if(!a) return;
+    if(a.classList.contains('share-link')){
+      e.preventDefault();
+      if(navigator.share){
+        navigator.share({title:'千盛影院', text:'城市里的光影会客厅', url:location.href}).catch(function(){});
+      } else {
+        copyText(location.href).then(function(){
+          showToast('链接已复制，分享给朋友吧');
+        }).catch(function(){
+          showToast('请复制浏览器地址栏链接分享');
+        });
+      }
+    }
+    if(a.classList.contains('copy-page')){
+      e.preventDefault();
+      copyText(location.href).then(function(){
+        showToast('本页链接已复制');
+      }).catch(function(){
+        showToast('复制失败，请手动复制');
+      });
+    }
+  });
+
+  /* ---------- Visit form ---------- */
+  var visitForm = document.getElementById('visitForm');
+  var formMsg = document.getElementById('formMsg');
+  visitForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var contact = document.getElementById('contact').value.trim();
+    var need = document.getElementById('need').value;
+    if(!name){
+      formMsg.style.color = '#b03a2e';
+      formMsg.textContent = '请先填写称呼，方便我们联系你。';
+      document.getElementById('name').focus();
+      return;
+    }
+    if(!contact){
+      formMsg.style.color = '#b03a2e';
+      formMsg.textContent = '请留下手机号或邮箱，我们会尽快回复。';
+      document.getElementById('contact').focus();
+      return;
+    }
+    formMsg.style.color = '#1d6b3f';
+    formMsg.textContent = '已收到，' + name + '！千盛影院会就「' + need + '」在一个工作日内与你联系。';
+    showToast('预约信息已提交');
+    visitForm.reset();
+  });
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+                                                                                                 </html>
